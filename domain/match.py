@@ -124,6 +124,7 @@ def stale_certificates(conn, body, role):
 
 
 from collections import Counter
+from domain.phrase import SCORE_CELL_MS
 from domain.segment import provenance
 from runtime.errors import BusinessError
 
@@ -140,6 +141,10 @@ def tempo_candidates(conn,body,role):
     if part['direction']<0:
         data=[dict(x,tick=part['to_tick']-x['tick']) for x in data]
     query={(x['track'],x['tick']) for x in data}
+    # 馆谱动机以 25ms 谱格记录，而扫描刻按本次读头步长计量。把谱格偏移
+    # 换算到扫描刻坐标后再投票：25ms 粗扫换算系数为 1（行为不变），
+    # 12.5ms 细扫系数为 2，于是同一三音句在两种步长下得到同一滞后与起点。
+    ticks_per_cell=SCORE_CELL_MS/float(part['step_ms'])
     found=[]
     for song in rows(conn,"SELECT * FROM tunes WHERE collection=? AND status='active' ORDER BY tune LIMIT 40",(collection,)):
         notes=rows(conn,'SELECT track,offset_tick FROM motif WHERE tune=? ORDER BY offset_tick,track LIMIT 80',(song['tune'],))
@@ -147,7 +152,7 @@ def tempo_candidates(conn,body,role):
             continue
         choices=[]
         for scale in (0.9,1,1.1):
-            reference={(r['track'],round(scale*r['offset_tick'])) for r in notes}
+            reference={(r['track'],round(scale*r['offset_tick']*ticks_per_cell)) for r in notes}
             histogram=Counter(x-y for track,x in query for ref,y in reference if track==ref)
             for lag,repeat in histogram.most_common(4):
                 if repeat<3:

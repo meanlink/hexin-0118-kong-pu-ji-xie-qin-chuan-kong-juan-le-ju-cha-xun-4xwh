@@ -1,5 +1,5 @@
 """业务命令和角色边界。"""
-from domain import roll, scan, segment, tune, match
+from domain import roll, scan, segment, tune, match, phrase
 
 OPERATIONS = {
     'shelve-roll': (roll.shelve_roll, ('admin',)),
@@ -49,6 +49,15 @@ OPERATIONS = {
     'low-confidence-issues': (match.low_confidence_issues, ('operator', 'admin')),
     'stale-certificates': (match.stale_certificates, ('admin',)),
     'tempo-candidates': (match.tempo_candidates, ('viewer', 'operator', 'admin')),
+    # 展柜试听起点：分辨率无关乐句查寻、定位证与晚到验孔流转。
+    'phrase-library': (phrase.phrase_library, ('viewer', 'operator', 'admin')),
+    'phrase-search': (phrase.phrase_search, ('viewer', 'operator', 'admin')),
+    'phrase-exhibit': (phrase.phrase_exhibit, ('viewer', 'operator', 'admin')),
+    'phrase-audition': (phrase.phrase_audition, ('viewer', 'operator', 'admin')),
+    'phrase-scenario': (phrase.phrase_scenario, ('viewer', 'operator', 'admin')),
+    'phrase-certify': (phrase.phrase_certify, ('operator', 'admin')),
+    'phrase-certificate': (phrase.phrase_certificate, ('viewer', 'operator', 'admin')),
+    'phrase-inspect-hole': (phrase.phrase_inspect_hole, ('operator', 'admin')),
 }
 
 # Business decisions must be recomputed against current revisions and controls.

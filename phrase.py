@@ -1,0 +1,103 @@
+"""顶层便捷入口：孔谱乐句查寻与定位证（实现见 :mod:`domain.phrase`）。
+
+用法::
+
+    python3 phrase.py                 # 回放完整故事并打印核对报告
+    python3 -m phrase --compact       # 仅打印验收摘要
+
+代码中可直接::
+
+    from phrase import search_phrase, PhraseWorkflow, run_story
+"""
+from domain.phrase import (  # noqa: F401
+    CELL_MS,
+    COMPANION_COUNT,
+    COMPANION_GAP_CELLS,
+    COMPANION_NOTE_COUNT,
+    COARSE_STEP_MS,
+    END_HOLE_MS,
+    FEATURED_CASE,
+    FEATURED_ROLL,
+    FEATURED_TRACK,
+    FINE_STEP_MS,
+    MATCH_THRESHOLD,
+    MIN_MATCHES,
+    PERF_ITERATIONS,
+    PERF_LIMIT_MS,
+    PERF_REQUIRED,
+    PHRASE_CELLS,
+    PHRASE_HOLE_MS,
+    PHRASE_TUNE,
+    PHRASE_TITLE,
+    SCORE_CELL_MS,
+    Certificate,
+    Hole,
+    Note,
+    PassScan,
+    PhraseLibrary,
+    PhraseSearch,
+    PhraseWorkflow,
+    PhraseCase,
+    ExhibitWorkflow,
+    SearchResult,
+    Tune,
+    audition_start,
+    benchmark_search,
+    build_canonical_library,
+    build_index,
+    canonical_pass,
+    canonical_passes,
+    canonical_tunes,
+    check_certificate,
+    create_certificate,
+    create_library,
+    find_phrase,
+    get_certificate,
+    get_default_library,
+    get_exhibit,
+    issue_location_certificate,
+    locate_phrase,
+    main,
+    make_library,
+    match_phrase,
+    ms_to_cell,
+    naive_tick_search,
+    press_audition,
+    query_phrase,
+    record_hole_inspection,
+    resolve_pass_id,
+    run_performance_check,
+    run_story,
+    search_motif,
+    search_phrase,
+    select_audition,
+    sign_certificate,
+    ticks_to_cells,
+    verify_location_certificate,
+)
+
+__all__ = [
+    "SCORE_CELL_MS", "CELL_MS", "COARSE_STEP_MS", "FINE_STEP_MS",
+    "FEATURED_CASE", "FEATURED_ROLL", "FEATURED_TRACK",
+    "PHRASE_TUNE", "PHRASE_TITLE", "PHRASE_CELLS", "PHRASE_HOLE_MS",
+    "END_HOLE_MS", "COMPANION_COUNT", "COMPANION_NOTE_COUNT",
+    "COMPANION_GAP_CELLS", "MIN_MATCHES", "MATCH_THRESHOLD",
+    "PERF_ITERATIONS", "PERF_LIMIT_MS", "PERF_REQUIRED",
+    "Note", "Tune", "Hole", "PassScan", "SearchResult", "Certificate",
+    "PhraseLibrary", "PhraseSearch", "PhraseWorkflow", "PhraseCase",
+    "ExhibitWorkflow",
+    "canonical_tunes", "build_canonical_library", "get_default_library",
+    "build_index", "create_library", "make_library",
+    "canonical_passes", "canonical_pass", "resolve_pass_id",
+    "ticks_to_cells", "ms_to_cell", "naive_tick_search",
+    "search_phrase", "find_phrase", "search_motif", "locate_phrase",
+    "match_phrase", "query_phrase", "audition_start", "press_audition",
+    "get_exhibit", "select_audition", "issue_location_certificate",
+    "sign_certificate", "create_certificate",
+    "verify_location_certificate", "check_certificate", "get_certificate",
+    "record_hole_inspection", "benchmark_search", "run_performance_check",
+    "run_story", "main",
+]
+
+if __name__ == "__main__":
+    raise SystemExit(main())

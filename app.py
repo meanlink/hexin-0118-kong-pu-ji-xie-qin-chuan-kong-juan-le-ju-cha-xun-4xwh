@@ -24,6 +24,10 @@ def parser():
     call.add_argument("--body", default="{}")
     call.add_argument("--role", choices=auth.ROLES, default="viewer")
     call.add_argument("--request-key")
+    phrase_demo = commands.add_parser("phrase-demo",
+                                      help="Replay the three-note phrase, certificate and 2ms search scenario")
+    phrase_demo.add_argument("--compact", action="store_true",
+                             help="Print only the acceptance summary")
     ls = commands.add_parser("commands", help="List operations for a role")
     ls.add_argument("--role", choices=auth.ROLES, default="viewer")
     for name, help_text in (("monitor", "Run a background operation"), ("health", "Check a background process")):
@@ -56,6 +60,23 @@ def main(argv=None):
             outcome = dispatch.invoke(args.command, json.loads(args.body), args.role, args.database, args.request_key)
         elif args.action == "commands":
             outcome = {"commands": dispatch.list_for(args.role)}
+        elif args.action == "phrase-demo":
+            from domain.phrase import run_story
+            report = run_story()
+            if args.compact:
+                outcome = {
+                    "ok": report["ok"],
+                    "checks": report["checks"],
+                    "performance": report["performance"],
+                    "routed_pass": next(
+                        (step.get("routed_pass") for step in report["steps"]
+                         if step.get("step") == "re-search-reroute"), None),
+                    "certificate_state": next(
+                        (step["certificate"]["state"] for step in report["steps"]
+                         if step.get("step") == "verify-old-certificate"), None),
+                }
+            else:
+                outcome = report
         elif args.action == "seed":
             outcome = seed(args.database)
         elif args.action == "demo":
