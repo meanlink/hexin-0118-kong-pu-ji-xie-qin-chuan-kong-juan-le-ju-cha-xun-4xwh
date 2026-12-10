@@ -1,0 +1,188 @@
+{
+  "intake": [
+    [
+      "shelve-roll",
+      "admin",
+      {
+        "roll": "PR88",
+        "box": "thin",
+        "channels": 24,
+        "width_mm": 174,
+        "material": "linen"
+      }
+    ],
+    [
+      "register-spool",
+      "operator",
+      {
+        "scan": "sessionB",
+        "roll": "PR88",
+        "reader": "dovecote",
+        "ticks": 96,
+        "direction": 1,
+        "step_ms": 25
+      }
+    ],
+    [
+      "trim-segment",
+      "operator",
+      {
+        "segment": "cuts3",
+        "scan": "sessionB",
+        "from_tick": 12,
+        "to_tick": 90,
+        "staff": "Ari"
+      }
+    ],
+    [
+      "catalog-tune",
+      "admin",
+      {
+        "tune": "ben-12",
+        "collection": "harps",
+        "title": "A minor round",
+        "meter": 3
+      }
+    ],
+    [
+      "map-hole",
+      "operator",
+      {
+        "segment": "cuts3",
+        "track": 3,
+        "tick": 30
+      }
+    ],
+    [
+      "map-hole",
+      "operator",
+      {
+        "segment": "cuts3",
+        "track": 4,
+        "tick": 39
+      }
+    ],
+    [
+      "map-hole",
+      "operator",
+      {
+        "segment": "cuts3",
+        "track": 5,
+        "tick": 50
+      }
+    ],
+    [
+      "annotate-motif",
+      "operator",
+      {
+        "tune": "ben-12",
+        "track": 3,
+        "offset_tick": 0
+      }
+    ],
+    [
+      "annotate-motif",
+      "operator",
+      {
+        "tune": "ben-12",
+        "track": 4,
+        "offset_tick": 9
+      }
+    ],
+    [
+      "annotate-motif",
+      "operator",
+      {
+        "tune": "ben-12",
+        "track": 5,
+        "offset_tick": 20
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-compare",
+      "tempo-candidates",
+      "viewer",
+      {
+        "segment": "cuts3",
+        "collection": "harps"
+      },
+      200,
+      {
+        "reason": "matched"
+      }
+    ],
+    [
+      "03-certificate",
+      "bind-match",
+      "admin",
+      {
+        "match_key": "proof0",
+        "segment": "cuts3",
+        "tune": "ben-12",
+        "segment_revision": 4,
+        "tune_revision": 4
+      },
+      200,
+      {
+        "segment_revision": 4
+      }
+    ],
+    [
+      "measure",
+      "match-record",
+      "viewer",
+      {
+        "match_key": "proof0"
+      },
+      200,
+      {
+        "lag_ms": 750
+      }
+    ],
+    [
+      "recalibrate",
+      "recalibrate-reader",
+      "operator",
+      {
+        "scan": "sessionB",
+        "revision": 1,
+        "step_ms": 26
+      },
+      200,
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "04-rescan",
+      "tempo-candidates",
+      "viewer",
+      {
+        "segment": "cuts3",
+        "collection": "harps"
+      },
+      200,
+      {
+        "reason": "rescan_required"
+      }
+    ],
+    [
+      "05-reject",
+      "bind-match",
+      "admin",
+      {
+        "match_key": "reprise",
+        "segment": "cuts3",
+        "tune": "ben-12",
+        "segment_revision": 4,
+        "tune_revision": 4
+      },
+      409,
+      {
+        "error": "motif_unverified"
+      }
+    ]
+  ]
+}
